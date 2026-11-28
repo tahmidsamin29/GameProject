@@ -7,8 +7,8 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.text.DecimalFormat;
 
+import entity.Entity;
 import object.OBJ_Heart;
-import object.SuperObject;
 
 
 public class UI {
@@ -35,7 +35,7 @@ public int titleScreenState=0;//0 is 1st ,1 is 2nd
         // OBJ_Key key = new OBJ_Key(gp);
         // keyImage = key.image;
 
-        SuperObject heart = new OBJ_Heart(gp);
+        Entity heart = new OBJ_Heart(gp);
         heart_full = heart.image;
         heart_half = heart.image2;
         heart_blank = heart.image3;
