@@ -11,6 +11,6 @@ public class OBJ_Chest extends Entity {
             super(gp);
            
         name = "Chest";
-down1=setup("/objects/boots");
+down1=setup("/objects/boots",gp.tileSize,gp.tileSize);
     }   
 }

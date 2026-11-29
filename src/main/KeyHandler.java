@@ -84,6 +84,7 @@ if(code==KeyEvent.VK_ENTER){
 }
         }
     }
+     
         if(code == KeyEvent.VK_W){
             upPressed = true;
         }
@@ -112,7 +113,8 @@ if(code==KeyEvent.VK_ENTER){
             }
         }
         
-    }
+    
+}
 
     @Override
     public void keyReleased(KeyEvent e) {

@@ -170,9 +170,7 @@ return result;
 for(int i=0;i<entityList.size();i++){
     entityList.get(i).draw(g2);
 }
-for(int i=0;i<entityList.size();i++){
-    entityList.remove(i);
-}
+entityList.clear();
         ui.draw(g2);
 
         // eHandler.drawEventBox(g2);
