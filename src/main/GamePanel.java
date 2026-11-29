@@ -44,6 +44,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Player player = new Player(this, keyH);
     public Entity obj[] = new Entity[10];
     public Entity npc[] = new Entity[10];
+    public Entity monster[] = new Entity[20];
 
     public UI ui = new UI(this);
 
@@ -55,7 +56,7 @@ public class GamePanel extends JPanel implements Runnable {
 ArrayList<Entity> entityList=new ArrayList<>();
 
     public int gameState;
-public final int titleState=0;
+    public final int titleState=0;
     public final int playState = 1;
     public final int pauseState = 2;
     public final int dialogueState = 3;
@@ -72,6 +73,7 @@ public final int titleState=0;
 
         aSetter.setObject();
         aSetter.setNPC();
+        aSetter.setMonster();
         // playMusic(0);
         // stopMusic();
         gameState = titleState;
@@ -117,6 +119,12 @@ public final int titleState=0;
                 npc[i].update();
             }
         }
+
+        for(int i=0; i < monster.length; i++){
+            if(monster[i] != null){
+                monster[i].update();
+            }
+        }
     }
 
     if(gameState == pauseState){
@@ -136,7 +144,7 @@ ui.draw(g2);
 else{
   tileM.draw(g2);
 
-        entityList.add(player);
+    entityList.add(player);
 for(int i=0;i<npc.length;i++){
     if(npc[i]!=null){
         entityList.add(npc[i]);
@@ -146,7 +154,11 @@ for(int i=0;i<obj.length;i++){
 if(obj[i]!=null){
     entityList.add(obj[i]);
 }
-
+}
+for(int i=0;i<monster.length;i++){
+if(monster[i]!=null){
+    entityList.add(monster[i]);
+}
 }
 Collections.sort(entityList,new Comparator<Entity>(){
 

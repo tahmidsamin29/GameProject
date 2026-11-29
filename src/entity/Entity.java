@@ -15,7 +15,6 @@ public class Entity {
     GamePanel gp;
     public int worldX, worldY;
     public int speed;
-    public String name;
 
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
     public String direction="down";
@@ -29,10 +28,14 @@ public class Entity {
     
     public int maxLife;
     public int life;
+    public boolean invincible = false;
+    public int invincibleCounter = 0;
+
+    public int type;
 
     public String[] dialogues = new String[20];
     int dialogueIndex = 0; 
-  public BufferedImage image, image2, image3;
+   public BufferedImage image, image2, image3;
     public String name;
     public boolean collision = false;
     public Entity(GamePanel gp){
@@ -75,7 +78,16 @@ public class Entity {
         collisionOn = false;
         gp.cChecker.checkTile(this);
         gp.cChecker.checkObject(this, false);
-        gp.cChecker.checkPlayer(this);
+        boolean contactPlayer = gp.cChecker.checkPlayer(this);
+        gp.cChecker.checkEntity(this, gp.npc);
+        gp.cChecker.checkEntity(this, gp.monster);
+
+        if(this.type == 2 && contactPlayer == true) {
+            if(gp.player.invincible == false) {
+                gp.player.life -= 1;
+                gp.player.invincible = true;
+            }
+        }
 
         
         if(collisionOn == false) {
