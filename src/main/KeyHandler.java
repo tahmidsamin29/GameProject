@@ -7,7 +7,7 @@ public class KeyHandler implements KeyListener {
 
     GamePanel gp;
 
-    public boolean upPressed, downPressed, leftPressed, rightPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed,spacePressed;
     public boolean enterPressed = false;
 
     public KeyHandler(GamePanel gp){
@@ -80,7 +80,7 @@ if(code==KeyEvent.VK_ENTER){
                 gp.ui.titleScreenState=0;
       }
             
-             
+       
 }
         }
     }
@@ -104,13 +104,19 @@ if(code==KeyEvent.VK_ENTER){
                 enterPressed = false;
             }
         }
+          if(code==KeyEvent.VK_SPACE){
+                spacePressed=true;
+
+            }
         if(code == KeyEvent.VK_ESCAPE){
             if(gp.gameState == gp.playState){
                 gp.gameState = gp.pauseState;
             }
+          
             else if(gp.gameState == gp.pauseState){
                 gp.gameState = gp.playState;
             }
+            
         }
         
     
@@ -131,6 +137,12 @@ if(code==KeyEvent.VK_ENTER){
         }
         if(code == KeyEvent.VK_D){
             rightPressed = false;
+        }
+         if(code == KeyEvent.VK_ENTER){
+           enterPressed = false;
+        }
+         if(code == KeyEvent.VK_SPACE){
+           spacePressed = false;
         }
     }
 

@@ -33,8 +33,9 @@ attackArea.width=36;
 attackArea.height=36;
 
         setDefaultValues();
-        getPlayerImage();
-        getPlayerAttackImage();
+        getImage();
+        getAttackImage();
+        getGuardImage();
     }
 
     public void setDefaultValues (){
@@ -47,7 +48,7 @@ attackArea.height=36;
         life = maxLife;
     }
 
-    public void getPlayerImage(){
+    public void getImage(){
 
     up1 = setup("/player/boy_up_1",gp.tileSize,gp.tileSize);
     up2 = setup("/player/boy_up_2",gp.tileSize,gp.tileSize);
@@ -60,7 +61,7 @@ attackArea.height=36;
 
     }
 
-public void getPlayerAttackImage(){
+public void getAttackImage(){
     attackUp1=setup("/player/boy_attack_up_1",gp.tileSize,gp.tileSize*2);
     attackUp2=setup("/player/boy_attack_up_2",gp.tileSize,gp.tileSize*2);
     attackDown1=setup("/player/boy_attack_down_1",gp.tileSize,gp.tileSize*2);
@@ -72,10 +73,22 @@ public void getPlayerAttackImage(){
 
 
 }
+public void getGuardImage(){
+    guardUp=setup("/player/boy_guard_up", gp.tileSize, gp.tileSize);
+    guardDown=setup("/player/boy_guard_down", gp.tileSize, gp.tileSize);
+    guardLeft=setup("/player/boy_guard_left", gp.tileSize, gp.tileSize);
+    guardRight=setup("/player/boy_guard_right", gp.tileSize, gp.tileSize);
+
+
+}
 
     public void update(){
+        guarding=false;
         if(attacking==true){
             attacking();
+        }
+        else if(keyH.spacePressed==true){
+guarding=true;
         }
        else if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true||keyH.enterPressed==true){
             if(keyH.upPressed == true){
@@ -136,6 +149,7 @@ gp.keyH.enterPressed=false;
             }
             spriteCounter = 0;
         }
+        // guarding=false;//->
         }
 
         if(invincible == true) {
@@ -145,7 +159,7 @@ gp.keyH.enterPressed=false;
                 invincibleCounter = 0;
             }
         }
-    }
+    } 
 public void attacking(){
     spriteCounter++;
     if(spriteCounter<=5){
@@ -160,7 +174,7 @@ public void attacking(){
         switch (direction) {
                 case "up":
                 worldY-=attackArea.height;break;
-                case "down": worldX=attackArea.width;break;
+                case "down": worldY=attackArea.height;break;
                  case "left": worldX-=attackArea.height;break;
                 case "right": worldX+=attackArea.width;break;
        
@@ -246,6 +260,9 @@ int tempScreenY=screenY;
                    if(spriteNum==1)  image=attackUp1; 
                   if(spriteNum==2)  image=attackUp2;
                 }
+                if(guarding==true){
+                    image=guardUp;
+                }
                 break;
             case "down":
                   if(attacking==false){
@@ -255,6 +272,9 @@ int tempScreenY=screenY;
                if(attacking==true){
                if(spriteNum==1)      image=attackDown1;
                   if(spriteNum==2)  image=attackDown2;
+                }
+                 if(guarding==true){
+                    image=guardDown;
                 }
                 break;
             case "left":
@@ -267,6 +287,9 @@ int tempScreenY=screenY;
                  if(spriteNum==1)    image=attackLeft1;
                   if(spriteNum==2)  image=attackLeft2;
                 }
+                 if(guarding==true){
+                    image=guardLeft;
+                }
                 break;
             case "right":
                   if(attacking==false){
@@ -276,6 +299,9 @@ int tempScreenY=screenY;
                if(attacking==true){
                 if(spriteNum==1)    image=attackRight1;
                  if(spriteNum==2)   image=attackRight2;
+                }
+                 if(guarding==true){
+                    image=guardRight;
                 }
                 break;
         }
