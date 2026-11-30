@@ -1,3 +1,4 @@
+
 package entity;
 
 import java.awt.AlphaComposite;
@@ -33,30 +34,21 @@ attackArea.width=36;
 attackArea.height=36;
 
         setDefaultValues();
-        getImage();
-        getAttackImage();
-        getGuardImage();
+        getPlayerImage();
+        getPlayerAttackImage();
     }
-public void setDefaultPositions(){
-    worldX=gp.tileSize*23;
-    worldY=gp.tileSize*21;
-    direction="down";
-}
-public void restoreLife(){
-    life=maxLife;
-    invincible=false;
-}
+
     public void setDefaultValues (){
         worldX = gp.tileSize * 23;
         worldY = gp.tileSize * 21;
         speed = 4;
         direction = "down";
 
-        maxLife = 6;
+        maxLife = 4;
         life = maxLife;
     }
 
-    public void getImage(){
+    public void getPlayerImage(){
 
     up1 = setup("/player/boy_up_1",gp.tileSize,gp.tileSize);
     up2 = setup("/player/boy_up_2",gp.tileSize,gp.tileSize);
@@ -69,7 +61,7 @@ public void restoreLife(){
 
     }
 
-public void getAttackImage(){
+public void getPlayerAttackImage(){
     attackUp1=setup("/player/boy_attack_up_1",gp.tileSize,gp.tileSize*2);
     attackUp2=setup("/player/boy_attack_up_2",gp.tileSize,gp.tileSize*2);
     attackDown1=setup("/player/boy_attack_down_1",gp.tileSize,gp.tileSize*2);
@@ -81,17 +73,12 @@ public void getAttackImage(){
 
 
 }
-public void getGuardImage(){
-    guardUp=setup("/player/boy_guard_up", gp.tileSize, gp.tileSize);
-    guardDown=setup("/player/boy_guard_down", gp.tileSize, gp.tileSize);
-    guardLeft=setup("/player/boy_guard_left", gp.tileSize, gp.tileSize);
-    guardRight=setup("/player/boy_guard_right", gp.tileSize, gp.tileSize);
-
-
-}
 
     public void update(){
-        if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true){
+        if(attacking==true){
+            attacking();
+        }
+       else if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true||keyH.enterPressed==true){
             if(keyH.upPressed == true){
             direction = "up";
             
@@ -120,7 +107,10 @@ public void getGuardImage(){
         // System.out.println("x=" + worldX + " y=" + worldY + " dir=" + direction + " state=" + gp.gameState);
         gp.eHandler.checkEvent();
 
-        if(collisionOn == false) {
+        int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
+        contactMonster(monsterIndex);
+
+        if(collisionOn == false&keyH.enterPressed==false) {
             switch(direction) {
                 case "up":
                     worldY = worldY - speed;
@@ -147,7 +137,6 @@ gp.keyH.enterPressed=false;
             }
             spriteCounter = 0;
         }
-        // guarding=false;//->
         }
 
         if(invincible == true) {
@@ -157,13 +146,13 @@ gp.keyH.enterPressed=false;
                 invincibleCounter = 0;
             }
         }
-        if(life<=0){
-            gp.gameState=gp.gameOverState;
-            gp.ui.commandNum=0;
+        if (life <= 0) {
+            gp.gameState = gp.gameOverState;
+            gp.ui.commandNum = 0;
             gp.stopMusic();
             gp.playSE(12);
         }
-    } 
+    }
 public void attacking(){
     spriteCounter++;
     if(spriteCounter<=5){
@@ -178,7 +167,7 @@ public void attacking(){
         switch (direction) {
                 case "up":
                 worldY-=attackArea.height;break;
-                case "down": worldY=attackArea.height;break;
+                case "down": worldY+=attackArea.width;break;
                  case "left": worldX-=attackArea.height;break;
                 case "right": worldX+=attackArea.width;break;
        
@@ -223,7 +212,7 @@ public void attacking(){
     public void contactMonster(int i) {
         if(i != 999) {
 
-            if(invincible == false){
+            if(invincible == false && gp.monster[i].dying == false){
             gp.playSE(7);
             life -= 1;
             invincible = true;
@@ -264,9 +253,6 @@ int tempScreenY=screenY;
                    if(spriteNum==1)  image=attackUp1; 
                   if(spriteNum==2)  image=attackUp2;
                 }
-                if(guarding==true){
-                    image=guardUp;
-                }
                 break;
             case "down":
                   if(attacking==false){
@@ -276,9 +262,6 @@ int tempScreenY=screenY;
                if(attacking==true){
                if(spriteNum==1)      image=attackDown1;
                   if(spriteNum==2)  image=attackDown2;
-                }
-                 if(guarding==true){
-                    image=guardDown;
                 }
                 break;
             case "left":
@@ -291,9 +274,6 @@ int tempScreenY=screenY;
                  if(spriteNum==1)    image=attackLeft1;
                   if(spriteNum==2)  image=attackLeft2;
                 }
-                 if(guarding==true){
-                    image=guardLeft;
-                }
                 break;
             case "right":
                   if(attacking==false){
@@ -304,9 +284,6 @@ int tempScreenY=screenY;
                 if(spriteNum==1)    image=attackRight1;
                  if(spriteNum==2)   image=attackRight2;
                 }
-                 if(guarding==true){
-                    image=guardRight;
-                }
                 break;
         }
 
@@ -316,6 +293,11 @@ int tempScreenY=screenY;
         g2.drawImage(image, tempScreenX, tempScreenY, null);
 
         g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+    }
+
+    public void restoreLife() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'restoreLife'");
     }
 
     

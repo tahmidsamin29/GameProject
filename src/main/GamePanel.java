@@ -81,14 +81,14 @@ ArrayList<Entity> entityList=new ArrayList<>();
         gameState = titleState;
     }
 public void retry(){
-player.setDefaultPositions();
+player.setDefaultValues();
 player.restoreLife();
 aSetter.setNPC();
 aSetter.setMonster();
 }
 public void restart(){
     player.setDefaultValues();
-player.setDefaultPositions();
+player.setDefaultValues();
 
       aSetter.setNPC();
         aSetter.setMonster();
