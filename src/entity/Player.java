@@ -37,7 +37,15 @@ attackArea.height=36;
         getAttackImage();
         getGuardImage();
     }
-
+public void setDefaultPositions(){
+    worldX=gp.tileSize*23;
+    worldY=gp.tileSize*21;
+    direction="down";
+}
+public void restoreLife(){
+    life=maxLife;
+    invincible=false;
+}
     public void setDefaultValues (){
         worldX = gp.tileSize * 23;
         worldY = gp.tileSize * 21;
@@ -158,6 +166,12 @@ gp.keyH.enterPressed=false;
                 invincible = false;
                 invincibleCounter = 0;
             }
+        }
+        if(life<=0){
+            gp.gameState=gp.gameOverState;
+            gp.ui.commandNum=0;
+            gp.stopMusic();
+            gp.playSE(12);
         }
     } 
 public void attacking(){

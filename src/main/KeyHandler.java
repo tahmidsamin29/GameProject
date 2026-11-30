@@ -26,17 +26,21 @@ if(code == KeyEvent.VK_W){
            if(gp.ui.commandNum<0){
             gp.ui.commandNum=2;
            }
+           gp.playSE(9);
+
         }
         if(code == KeyEvent.VK_S){
 gp.ui.commandNum++;
 if(gp.ui.commandNum>2){
     gp.ui.commandNum=0;
-}        }
+}   gp.playSE(9);
+     }
+
+
 if(code==KeyEvent.VK_ENTER){
       if(gp.ui.commandNum==0){
-        gp.ui.titleScreenState=1;
-      gp.ui.commandNum=0;
-      
+     gp.gameState=gp.playState;
+gp.playMusic(0);      
       }
          if(gp.ui.commandNum==1){
      
@@ -60,29 +64,10 @@ if(gp.ui.commandNum>3){
     gp.ui.commandNum=0;
 }  
       }
-if(code==KeyEvent.VK_ENTER){
-      if(gp.ui.commandNum==0){
-       System.out.println("You Choose Fighter");
-       gp.gameState=gp.playState;
-       gp.playMusic(0);
-      }
-         else if(gp.ui.commandNum==1){
-     System.out.println("You Choose Noble");
-      gp.gameState=gp.playState;
-       gp.playMusic(0);
-      }
-         else if(gp.ui.commandNum==2){
-            System.out.println("You Choose Theif");
-             gp.gameState=gp.playState;
-       gp.playMusic(0);
-         }
-              else  if(gp.ui.commandNum==3){
-                gp.ui.titleScreenState=0;
-      }
-            
-       
-}
         }
+    }
+    else if(gp.gameState==gp.gameOverState){
+        gameOverstate(code);
     }
      
         if(code == KeyEvent.VK_W){
@@ -121,7 +106,40 @@ if(code==KeyEvent.VK_ENTER){
         
     
 }
+public void gameOverstate(int code){
+if(code==KeyEvent.VK_W){
+gp.ui.commandNum--;
+if(gp.ui.commandNum<0){
+    gp.ui.commandNum=1;
+}
+gp.playSE(9);
+}
+if(code==KeyEvent.VK_S){
+    gp.ui.commandNum++;
+if(gp.ui.commandNum>1){
+    gp.ui.commandNum=0;
+}
+gp.playSE(9);
+}
+if(code==KeyEvent.VK_ENTER){ 
+    if(gp.ui.commandNum==0){
+        gp.gameState=gp.playState;
+        gp.retry();
+    }
+    else if(gp.ui.commandNum==1){
+        gp.gameState=gp.titleState;
+        gp.restart();
 
+    }
+}
+
+
+    else if(gp.ui.commandNum==1){
+        gp.gameState=gp.titleState;
+        gp.restart();
+    }
+
+}
     @Override
     public void keyReleased(KeyEvent e) {
         int code = e.getKeyCode();
