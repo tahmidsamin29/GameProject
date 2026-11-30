@@ -91,14 +91,7 @@ public void getGuardImage(){
 }
 
     public void update(){
-        guarding=false;
-        if(attacking==true){
-            attacking();
-        }
-        else if(keyH.spacePressed==true){
-guarding=true;
-        }
-       else if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true||keyH.enterPressed==true){
+        if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true){
             if(keyH.upPressed == true){
             direction = "up";
             
@@ -127,10 +120,7 @@ guarding=true;
         // System.out.println("x=" + worldX + " y=" + worldY + " dir=" + direction + " state=" + gp.gameState);
         gp.eHandler.checkEvent();
 
-        int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
-        contactMonster(monsterIndex);
-
-        if(collisionOn == false&keyH.enterPressed==false) {
+        if(collisionOn == false) {
             switch(direction) {
                 case "up":
                     worldY = worldY - speed;
