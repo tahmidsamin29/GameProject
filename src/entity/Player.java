@@ -1,3 +1,4 @@
+
 package entity;
 
 import java.awt.AlphaComposite;
@@ -43,7 +44,11 @@ attackArea.height=36;
         speed = 4;
         direction = "down";
 
+<<<<<<< HEAD
         maxLife = 40;
+=======
+        maxLife = 4;
+>>>>>>> 2c3002246f3446d4046744fd1b1830d109df1b67
         life = maxLife;
     }
 
@@ -144,6 +149,12 @@ gp.keyH.enterPressed=false;
                 invincible = false;
                 invincibleCounter = 0;
             }
+        }
+        if (life <= 0) {
+            gp.gameState = gp.gameOverState;
+            gp.ui.commandNum = 0;
+            gp.stopMusic();
+            gp.playSE(12);
         }
     }
 public void attacking(){
@@ -286,6 +297,11 @@ int tempScreenY=screenY;
         g2.drawImage(image, tempScreenX, tempScreenY, null);
 
         g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+    }
+
+    public void restoreLife() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'restoreLife'");
     }
 
     

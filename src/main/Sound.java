@@ -21,6 +21,9 @@ public class Sound {
         soundURL[5] = getClass().getResource("/sound/attack.wav");
         soundURL[6] = getClass().getResource("/sound/hitmonster.wav");
         soundURL[7] = getClass().getResource("/sound/recievedamage.wav");
+        soundURL[9] = getClass().getResource("/sound/cursor.wav");
+        soundURL[12] = getClass().getResource("/sound/gameover.wav");
+
     }
 
     public void setFile(int i) {
@@ -41,8 +44,10 @@ public class Sound {
     public void loop() {
         clip.loop(Clip.LOOP_CONTINUOUSLY);
     }
-    public void stop() {
+ public void stop(){
+    if(clip != null){
         clip.stop();
     }
+}
     
 }

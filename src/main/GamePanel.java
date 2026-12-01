@@ -38,7 +38,7 @@ public class GamePanel extends JPanel implements Runnable {
     Thread gameThread;
     public CollisionChecker cChecker = new CollisionChecker(this);
     public AssetSetter aSetter = new AssetSetter(this);
-    TileManager tileM = new TileManager(this);
+    public TileManager tileM = new TileManager(this);
     public EventHandler eHandler = new EventHandler(this);
 
     public Player player = new Player(this, keyH);
@@ -60,6 +60,8 @@ ArrayList<Entity> entityList=new ArrayList<>();
     public final int playState = 1;
     public final int pauseState = 2;
     public final int dialogueState = 3;
+        public final int gameOverState = 6;
+
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -78,7 +80,20 @@ ArrayList<Entity> entityList=new ArrayList<>();
         // stopMusic();
         gameState = titleState;
     }
+public void retry(){
+player.setDefaultValues();
+player.restoreLife();
+aSetter.setNPC();
+aSetter.setMonster();
+}
+public void restart(){
+    player.setDefaultValues();
+player.setDefaultValues();
 
+      aSetter.setNPC();
+        aSetter.setMonster();
+
+}
     public void startGameThread() {
         gameThread = new Thread(this);
         gameThread.start();
@@ -184,21 +199,24 @@ entityList.clear();
       
     }
 
-    public void playMusic(int i) {
+   public void playMusic(int i) {
+    stopMusic();
+    music.setFile(i);
+    music.play();
+    music.loop();
+}
 
-        music.setFile(i);
-        music.play();
-        music.loop();
-    }
+public void stopMusic() {
+    music.stop();
+}
 
-    public void stopMusic() {
-
-        music.stop();
-    }
-
-    public void playSE(int i) {
+    // public void playSE(int i) {
         
-        se.setFile(i);
-        se.play();
-    }
+    //     se.setFile(i);
+    //     se.play();
+    // }
+public void playSE(int i) {
+    se.setFile(i);
+    se.play();
+}
 }

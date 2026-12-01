@@ -73,6 +73,42 @@ public int titleScreenState=0;//0 is 1st ,1 is 2nd
             drawPlayerLife();
             drawDailogueScreen();
         }
+if(gp.gameState==gp.gameOverState){
+    drawGameOverScreen();
+}
+    }
+    public void drawGameOverScreen(){
+
+        g2.setColor(new Color(0,0,0,150));
+        g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+        int x;
+        int y;
+        String text;
+        g2.setFont(gp.getFont().deriveFont(Font.BOLD,110f));
+        text="Game Over";
+        g2.setColor(Color.black);
+        x=getXforCentredText(text);
+        y=gp.tileSize*4;
+        g2.drawString(text, x, y);
+g2.setColor(Color.white);
+g2.drawString(text, x-4, y-4);
+g2.setFont(g2.getFont().deriveFont(50f));
+text="Retry";
+x=getXforCentredText(text);
+y+=gp.tileSize*4;
+g2.drawString(text, x, y);
+if(commandNum==0){
+    g2.drawString(">", x-40, y);
+}
+text="Quit";
+x=getXforCentredText(text);
+y+=55;
+g2.drawString(text, x, y);
+if(commandNum==1){
+    g2.drawString(">", x-40, y);
+}
+
+        
 
     }
 
@@ -129,7 +165,7 @@ g2.drawString(text, x, y);
 if(commandNum==0){
 g2.drawString(">",x-gp.tileSize , y);
 }
-text="LOAD GAME";
+text="Controls";
 x=getXforCentredText(text);
 y+=gp.tileSize;
 g2.drawString(text, x, y);
@@ -144,52 +180,6 @@ if(commandNum==2){
 g2.drawString(">",x-gp.tileSize , y);
         }
     }
-        //class  Selection Screen
-        else if(titleScreenState==1){
- String text="Select your Class";
-int  x=getXforCentredText(text);
- int y=gp.tileSize*3;
-g2.drawString(text,x,y);
- text="Fighter";
- x=getXforCentredText(text);
- y+=gp.tileSize;
-g2.drawString(text,x,y);
- if (commandNum == 0) g2.drawString(">", x - gp.tileSize, y);
- text="Noble";
- x=getXforCentredText(text);
- y+=gp.tileSize;
-g2.drawString(text,x,y);
-if (commandNum == 1) g2.drawString(">", x - gp.tileSize, y);
- text="Theif";
- x=getXforCentredText(text);
- y+=gp.tileSize;
-g2.drawString(text,x,y);
- if (commandNum == 2) g2.drawString(">", x - gp.tileSize, y);
-
- text="Back";
- x=getXforCentredText(text);
- y+=gp.tileSize*2;
-g2.drawString(text,x,y);
- if (commandNum == 3) g2.drawString(">", x - gp.tileSize, y);
-
-
-// if(commandNum==0){
-//     g2.drawString(">", x-gp.tileSize, y);
-// }
-// if(commandNum==1){
-//     g2.drawString(">", x-gp.tileSize, y);
-// }
-// if(commandNum==2){
-//     g2.drawString(">", x-gp.tileSize, y);
-// }
-// if(commandNum==3){
-//     g2.drawString(">", x-gp.tileSize, y);
-// }
-
-
-        }
-       
-
     }
     public void drawPauseScreen() {
 
