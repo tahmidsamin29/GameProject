@@ -14,7 +14,7 @@ GamePanel gp;
         speed = 1;
         maxLife = 4;
         life = maxLife;
-        type = 2;
+        type = type_monster;
 
         solidArea.x = 3;
         solidArea.y = 18;
@@ -41,31 +41,7 @@ GamePanel gp;
 
     public void setAction() {
 
-        actionLockCounter++;
-
-        if(actionLockCounter == 120) {
-        Random random = new Random();
-        int i = random.nextInt(100)+1;
-
-        if(i <= 25){
-            direction = "up";
-        }
-
-        if(i > 25 && i <= 50) {
-            direction = "down";
-        }
-
-        if(i >50 && i <= 75) {
-            direction = "right";
-        }
-
-        if(i > 75 && i <= 100) {
-            direction = "left";
-        }
-
-        actionLockCounter = 0;
-
-        }
+        getRandomDirection(120);
     }
 
     public void damageReaction() {

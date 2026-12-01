@@ -43,7 +43,7 @@ attackArea.height=36;
         speed = 4;
         direction = "down";
 
-        maxLife = 6;
+        maxLife = 40;
         life = maxLife;
     }
 
@@ -160,7 +160,7 @@ public void attacking(){
         switch (direction) {
                 case "up":
                 worldY-=attackArea.height;break;
-                case "down": worldX=attackArea.width;break;
+                case "down": worldY+=attackArea.width;break;
                  case "left": worldX-=attackArea.height;break;
                 case "right": worldX+=attackArea.width;break;
        
@@ -205,7 +205,7 @@ public void attacking(){
     public void contactMonster(int i) {
         if(i != 999) {
 
-            if(invincible == false){
+            if(invincible == false && gp.monster[i].dying == false){
             gp.playSE(7);
             life -= 1;
             invincible = true;

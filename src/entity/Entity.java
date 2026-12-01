@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.Random;
 
 import javax.imageio.ImageIO;
 
@@ -17,6 +18,7 @@ public class Entity {
     GamePanel gp;
     public int worldX, worldY;
     public int speed;
+    public int defaultSpeed;
 
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
     public BufferedImage attackUp1,attackUp2,attackDown1,attackDown2,attackLeft1,attackLeft2,attackRight1,attackRight2;
@@ -33,12 +35,14 @@ public class Entity {
     public int maxLife;
     public int life;
     public boolean invincible = false;
-    boolean attacking=false;
+    protected boolean attacking=false;
+    public int attack;
     public int invincibleCounter = 0;
     public int dyingCounter = 0;
     int hpBarCounter = 0;
 
     public int type;
+    public int type_monster = 2;
     public boolean alive = true;
     public boolean dying = false;
     boolean hpBarOn = false;
@@ -57,8 +61,151 @@ public class Entity {
     }
 
     public void damageReaction() {
+
+    }
+
+    public int getXDistance(Entity target) {
+        int result = (int) (worldX - gp.player.worldX);
+        if(result < 0) {
+            result*=-1;
+        }
+
+        return result;
+    }
+
+    public int getYDistance(Entity target) {
+        int result = (int) (worldY - gp.player.worldY);
+        if(result < 0) {
+            result*=-1;
+        }
+
+        return result;
+    }
+
+
+    public void getRandomDirection(int interval) {
+        
+        actionLockCounter++;
+
+        if(actionLockCounter > interval) {
+        Random random = new Random();
+        int i = random.nextInt(100)+1;
+
+        if(i <= 25){direction = "up";}
+        if(i > 25 && i <= 50) {direction = "down";}
+        if(i >50 && i <= 75) {direction = "right";}
+        if(i > 75 && i <= 100) {direction = "left";}
+
+        actionLockCounter = 0;
+
+        
+        }
+    }
+
+    public void moveTowardsPlayer(int interval) {
+
+        actionLockCounter++;
+
+        if(actionLockCounter > interval) {
+            if(getXDistance(gp.player) > getYDistance(gp.player)){
+                if(gp.player.worldX > worldX) {
+                    direction = "right";
+                }
+                else{
+                    direction = "left";
+                }
+            }
+            else if(getXDistance(gp.player) < getYDistance(gp.player)){
+                if(gp.player.worldY > worldY) {
+                    direction = "down";
+                }
+                else{
+                    direction = "up";
+                }
+            }
+        actionLockCounter = 0;
+        }
+
+
+    }
+
+    public void damagePlayer(int attack) {
+        if(gp.player.invincible==false){
+        gp.playSE(7);
+        gp.player.life -= attack;
+        gp.player.invincible=true;
+        // if(gp.monster[i].life<=0){
+        //     gp.monster[i].dying = true;
+        // }
+       }
+    }
+
+    public void checkAttackOrNot(int rate, int straight, int horizontal) {
+        
+        boolean targetInRange = false;
+        int xDis = getXDistance(gp.player);
+        int yDis = getYDistance(gp.player);
+
+        switch(direction) {
+        case "up" : if(gp.player.worldY < worldY && yDis <= straight) { targetInRange = true; } break;
+        case "down" : if(gp.player.worldY > worldY && yDis <= straight) { targetInRange = true; } break;
+        case "left" : if(gp.player.worldX < worldX && xDis <= horizontal) { targetInRange = true; } break;
+        case "right" : if(gp.player.worldX > worldX && xDis <= horizontal) { targetInRange = true; } break; }
+    
+        if(targetInRange == true) {
+
+            int i = new Random().nextInt(rate);
+            if(i == 0) {
+            attacking = true;
+            spriteNum = 1;
+            spriteCounter = 0;}
+        }
+    }
+    
+
+    public void attacking(){
+    spriteCounter++;
+    if(spriteCounter<=5){
+        spriteNum=1;
+    }
+    if(spriteCounter>5&&spriteCounter<=25){
+        spriteNum=2;
+        int currentWorldX=worldX;
+        int currentWorldY=worldY;
+        int solidAreaWidth=solidArea.width;
+        int solidAreaHeight=solidArea.height;
+        switch (direction) {
+                case "up":
+                worldY-=attackArea.height;break;
+                case "down": worldY+=attackArea.width;break;
+                 case "left": worldX-=attackArea.height;break;
+                case "right": worldX+=attackArea.width;break;
+       
+        }
+        solidArea.width=attackArea.width;
+        solidArea.height=attackArea.width;
+        int monsterIndex=gp.cChecker.checkEntity(this,gp.monster);
+        worldX=currentWorldX;
+        worldY=currentWorldY;
+        solidArea.width=solidAreaWidth;
+        solidArea.height=solidAreaHeight;
+
+        if(type == type_monster){
+            if(gp.cChecker.checkPlayer(this) == true){
+                damagePlayer(attack);
+            }
+        }
+        else{
+            gp.player.damageMonster(monsterIndex);
+        }
         
     }
+    if(spriteCounter>25){
+        spriteNum=1;
+        spriteCounter=0;
+        attacking=false;
+    }
+}
 
     public void speak(){
 
@@ -86,8 +233,11 @@ public class Entity {
 
     public void update(){
 
-        setAction();
-        
+        if(attacking == true) {
+            attacking();
+        }
+
+        else{ 
 
         collisionOn = false;
         gp.cChecker.checkTile(this);
@@ -96,7 +246,7 @@ public class Entity {
         gp.cChecker.checkEntity(this, gp.npc);
         gp.cChecker.checkEntity(this, gp.monster);
 
-        if(this.type == 2 && contactPlayer == true) {
+        if(this.type == type_monster && contactPlayer == true) {
             if(gp.player.invincible == false) {
                 gp.playSE(7);
                 gp.player.life -= 1;
@@ -104,6 +254,7 @@ public class Entity {
             }
         }
 
+        setAction();
         
         if(collisionOn == false) {
             switch(direction) {
@@ -123,7 +274,7 @@ public class Entity {
         }
 
         spriteCounter++;
-        if(spriteCounter > 10){
+        if(spriteCounter > 24){
             if(spriteNum == 1){
                 spriteNum = 2;
             }
@@ -131,10 +282,10 @@ public class Entity {
                 spriteNum = 1;
             }
             spriteCounter = 0;
-        }
+        }}
               if(invincible == true) {
             invincibleCounter++;
-            if(invincibleCounter > 40) {
+            if(invincibleCounter > 20) {
                 invincible = false;
                 invincibleCounter = 0;
             }
@@ -153,42 +304,55 @@ public class Entity {
         worldY + gp.tileSize > gp.player.worldY - gp.player.screenY &&
         worldY - gp.tileSize < gp.player.worldY + gp.player.screenY){
 
+        int tempScreenX=screenX;
+        int tempScreenY=screenY;
+
         switch(direction){
             case "up":
-                if(spriteNum == 1){
-                    image = up1;
+                if(attacking==false){
+                   if(spriteNum==1) image = up1;
+                  if(spriteNum==2)   image = up2;
                 }
-                if(spriteNum == 2){
-                    image = up2;
+               if(attacking==true){
+                tempScreenY=screenY-gp.tileSize;
+                   if(spriteNum==1)  image=attackUp1; 
+                  if(spriteNum==2)  image=attackUp2;
                 }
                 break;
             case "down":
-                if(spriteNum == 1){
-                    image = down1;
+                  if(attacking==false){
+                if(spriteNum==1)     image = down1;
+                   if(spriteNum==2) image = down2;
                 }
-                if(spriteNum == 2){
-                    image = down2;
+               if(attacking==true){
+               if(spriteNum==1)      image=attackDown1;
+                  if(spriteNum==2)  image=attackDown2;
                 }
                 break;
             case "left":
-                if(spriteNum == 1){
-                    image = left1;
+                  if(attacking==false){
+              if(spriteNum==1)       image = left1;
+                  if(spriteNum==2)  image = left2;
                 }
-                if(spriteNum == 2){
-                    image = left2;
+               if(attacking==true){
+                tempScreenX=screenX-gp.tileSize;
+                 if(spriteNum==1)    image=attackLeft1;
+                  if(spriteNum==2)  image=attackLeft2;
                 }
                 break;
             case "right":
-                if(spriteNum == 1){
-                    image = right1;
+                  if(attacking==false){
+                    if(spriteNum==1)    image = right1;
+                 if(spriteNum==2)   image = right2;
                 }
-                if(spriteNum == 2){
-                    image = right2;
+               if(attacking==true){
+                if(spriteNum==1)    image=attackRight1;
+                 if(spriteNum==2)   image=attackRight2;
                 }
                 break;
         }
 
-        if(type == 2 && hpBarOn == true) {
+        if(type == type_monster && hpBarOn == true) {
 
             double oneScale = (double)gp.tileSize/maxLife;
             double hpBarValue = oneScale * life;
@@ -215,7 +379,7 @@ public class Entity {
             dyingAnimation(g2);
         }
 
-        g2.drawImage(image, screenX, screenY , gp.tileSize, gp.tileSize, null);
+        g2.drawImage(image, tempScreenX, tempScreenY , null);
         changeAlpha(g2, 1f);
 
     }
@@ -251,7 +415,6 @@ public class Entity {
             changeAlpha(g2, 1f);
         }
         if(dyingCounter > i*8) {
-            dying = false;
             alive = false;
         }
     }
