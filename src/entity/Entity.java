@@ -38,6 +38,8 @@ public boolean guarding=false;
     public boolean invincible = false;
     protected boolean attacking=false;
     public int attack;
+    public int motion1_duration;
+    public int motion2_duration;
     public int invincibleCounter = 0;
     public int dyingCounter = 0;
     int hpBarCounter = 0;
@@ -148,10 +150,10 @@ public boolean guarding=false;
         int yDis = getYDistance(gp.player);
 
         switch(direction) {
-        case "up" : if(gp.player.worldY < worldY && yDis <= straight) { targetInRange = true; } break;
-        case "down" : if(gp.player.worldY > worldY && yDis <= straight) { targetInRange = true; } break;
-        case "left" : if(gp.player.worldX < worldX && xDis <= horizontal) { targetInRange = true; } break;
-        case "right" : if(gp.player.worldX > worldX && xDis <= horizontal) { targetInRange = true; } break; }
+        case "up" : if(gp.player.worldY < worldY && yDis <= straight && xDis <= gp.tileSize / 2) { targetInRange = true; } break;
+        case "down" : if(gp.player.worldY > worldY && yDis <= straight && xDis <= gp.tileSize / 2) { targetInRange = true; } break;
+        case "left" : if(gp.player.worldX < worldX && xDis <= horizontal && yDis <= gp.tileSize / 2) { targetInRange = true; } break;
+        case "right" : if(gp.player.worldX > worldX && xDis <= horizontal && yDis <= gp.tileSize / 2) { targetInRange = true; } break; }
     
         if(targetInRange == true) {
 
@@ -166,10 +168,10 @@ public boolean guarding=false;
 
     public void attacking(){
     spriteCounter++;
-    if(spriteCounter<=5){
+    if(spriteCounter<=motion1_duration){
         spriteNum=1;
     }
-    if(spriteCounter>5&&spriteCounter<=25){
+    if(spriteCounter>motion1_duration &&spriteCounter<=motion2_duration){
         spriteNum=2;
         int currentWorldX=worldX;
         int currentWorldY=worldY;
@@ -186,10 +188,6 @@ public boolean guarding=false;
         solidArea.width=attackArea.width;
         solidArea.height=attackArea.width;
         int monsterIndex=gp.cChecker.checkEntity(this,gp.monster);
-        worldX=currentWorldX;
-        worldY=currentWorldY;
-        solidArea.width=solidAreaWidth;
-        solidArea.height=solidAreaHeight;
 
         if(type == type_monster){
             if(gp.cChecker.checkPlayer(this) == true){
@@ -199,9 +197,14 @@ public boolean guarding=false;
         else{
             gp.player.damageMonster(monsterIndex);
         }
-        
+
+        worldX=currentWorldX;
+        worldY=currentWorldY;
+        solidArea.width=solidAreaWidth;
+        solidArea.height=solidAreaHeight;
+
     }
-    if(spriteCounter>25){
+    if(spriteCounter>motion2_duration){
         spriteNum=1;
         spriteCounter=0;
         attacking=false;
@@ -247,7 +250,7 @@ public boolean guarding=false;
         gp.cChecker.checkEntity(this, gp.npc);
         gp.cChecker.checkEntity(this, gp.monster);
 
-        if(this.type == type_monster && contactPlayer == true) {
+        if(this.type == type_monster && contactPlayer == true && this.name == "Green Slime") {
             if(gp.player.invincible == false) {
                 gp.playSE(7);
                 gp.player.life -= 1;

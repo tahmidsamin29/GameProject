@@ -18,6 +18,8 @@ public class MON_Orc extends Entity {
         defaultSpeed = 1;
         speed = 1;
         attack = 8;
+        motion1_duration = 40;
+        motion2_duration =85;
 
         solidArea.x = 4;
         solidArea.y = 4;

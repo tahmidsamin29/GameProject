@@ -30,8 +30,10 @@ public class Player extends Entity{
         solidArea = new Rectangle(8, 16, 32, 32);
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
-attackArea.width=36;
-attackArea.height=36;
+        attackArea.width=36;
+        attackArea.height=36;
+        motion1_duration = 5;
+        motion2_duration = 25;
 
         setDefaultValues();
         getPlayerImage();
@@ -44,11 +46,7 @@ attackArea.height=36;
         speed = 4;
         direction = "down";
 
-<<<<<<< HEAD
         maxLife = 40;
-=======
-        maxLife = 4;
->>>>>>> 2c3002246f3446d4046744fd1b1830d109df1b67
         life = maxLife;
     }
 
