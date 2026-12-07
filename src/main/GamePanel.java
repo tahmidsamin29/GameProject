@@ -7,7 +7,7 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.EventObject;
+
 
 import javax.swing.JPanel;
 
@@ -60,7 +60,8 @@ ArrayList<Entity> entityList=new ArrayList<>();
     public final int playState = 1;
     public final int pauseState = 2;
     public final int dialogueState = 3;
-        public final int gameOverState = 6;
+    public final int gameFinishedState = 4;
+    public final int gameOverState = 6;
 
 
     public GamePanel() {
@@ -147,7 +148,7 @@ player.setDefaultValues();
         }
     }
 
-    if(gameState == pauseState){
+    if(gameState == gameOverState){
 
     }
 

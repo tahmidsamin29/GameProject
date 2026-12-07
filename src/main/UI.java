@@ -62,10 +62,10 @@ public int titleScreenState=0;//0 is 1st ,1 is 2nd
             drawPlayerLife();
         }
 
-        if(gp.gameState == gp.pauseState){
+        if(gp.gameState == gp.gameFinishedState){
             
-            drawPlayerLife();
-            drawPauseScreen();
+            drawGameFinishedScreen();
+            
         }
 
         if(gp.gameState == gp.dialogueState){
@@ -144,7 +144,7 @@ if(commandNum==1){
         g2.setColor(new Color(0,0,0));
         g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
         g2.setFont(g2.getFont().deriveFont(Font.BOLD,80F));
-        String text="Blue Boy Adventure";
+        String text="Game Project 2-1";
         int x=getXforCentredText(text);
         int y=gp.tileSize*3;
         //shadow
@@ -165,22 +165,42 @@ g2.drawString(text, x, y);
 if(commandNum==0){
 g2.drawString(">",x-gp.tileSize , y);
 }
-text="Controls";
+// text="Controls";
+// x=getXforCentredText(text);
+// y+=gp.tileSize;
+// g2.drawString(text, x, y);
+text="QUIT";
 x=getXforCentredText(text);
 y+=gp.tileSize;
 g2.drawString(text, x, y);
 if(commandNum==1){
 g2.drawString(">",x-gp.tileSize , y);
 }
-text="QUIT";
-x=getXforCentredText(text);
-y+=gp.tileSize;
-g2.drawString(text, x, y);
-if(commandNum==2){
-g2.drawString(">",x-gp.tileSize , y);
-        }
+
+// if(commandNum==2){
+// g2.drawString(">",x-gp.tileSize , y);
+//         }
     }
     }
+
+    public void drawGameFinishedScreen(){
+        String text = "Congratulations";
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD,80F));
+
+        int x = getXforCentredText(text);
+        int y = gp.screenHeight/2;
+        g2.setColor(Color.yellow);
+        g2.drawString(text, x, y);
+        
+        text = "You have found the treasure!!!";
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN,40F));
+
+        x = getXforCentredText(text);
+        y = gp.screenHeight/2 + gp.tileSize;
+        g2.setColor(Color.white);
+        g2.drawString(text, x, y);
+    }
+
     public void drawPauseScreen() {
 
         String text = "PAUSED";

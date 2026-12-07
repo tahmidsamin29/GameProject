@@ -46,7 +46,7 @@ public class Player extends Entity{
         speed = 4;
         direction = "down";
 
-        maxLife = 40;
+        maxLife = 2;
         life = maxLife;
     }
 
@@ -191,7 +191,14 @@ public void attacking(){
 }
     public void pickUpObject(int i) {
         if(i != 999) {
+            if(gp.obj[i].name == "Chest")
+            gp.gameState = gp.gameFinishedState;
+            if(gp.obj[i].name == "Heart")
+            maxLife = 10;
+            life = maxLife;
+            gp.obj[i] = null;
             
+
     }}
 
     public void interactNPC(int i) {
