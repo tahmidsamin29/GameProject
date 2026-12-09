@@ -6,6 +6,7 @@ import monster.MON_Orc;
 import object.OBJ_Chest;
 import object.OBJ_Door;
 import object.OBJ_Heart;
+import object.OBJ_Key;
 
 public class AssetSetter {
     
@@ -32,6 +33,7 @@ public class AssetSetter {
         gp.obj[3].worldX = gp.tileSize*38;
         gp.obj[3].worldY = gp.tileSize*9;
 
+
     }
 
     public void setNPC() {
@@ -52,8 +54,28 @@ public class AssetSetter {
         gp.monster[1].worldX = gp.tileSize*23;
         gp.monster[1].worldY = gp.tileSize*37;
 
-        gp.monster[0] = new MON_Orc(gp);
-        gp.monster[0].worldX = gp.tileSize*24;
-        gp.monster[0].worldY = gp.tileSize*37;
+        gp.monster[2] = new MON_GreenSlime(gp);
+        gp.monster[2].worldX = gp.tileSize*22;
+        gp.monster[2].worldY = gp.tileSize*36;
+
+        gp.monster[3] = new MON_GreenSlime(gp);
+        gp.monster[3].worldX = gp.tileSize*25;
+        gp.monster[3].worldY = gp.tileSize*38;
+
+        gp.monster[4] = new MON_GreenSlime(gp);
+        gp.monster[4].worldX = gp.tileSize*25;
+        gp.monster[4].worldY = gp.tileSize*36;
+
+        gp.monster[6] = new MON_Orc(gp);
+        gp.monster[6].worldX = gp.tileSize*24;
+        gp.monster[6].worldY = gp.tileSize*37;
+
+        gp.monster[7] = new MON_Orc(gp);
+        gp.monster[7].worldX = gp.tileSize*12;
+        gp.monster[7].worldY = gp.tileSize*28;
+
+        gp.monster[8] = new MON_Orc(gp);
+        gp.monster[8].worldX = gp.tileSize*10;
+        gp.monster[8].worldY = gp.tileSize*9;
      }
 }

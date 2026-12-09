@@ -7,7 +7,7 @@
 
         GamePanel gp;
 
-        public boolean upPressed, downPressed, leftPressed, rightPressed,spacePressed;
+        public boolean upPressed, downPressed, leftPressed, rightPressed,spacePressed, shiftPressed;
         public boolean enterPressed = false;
 
         public KeyHandler(GamePanel gp){
@@ -90,6 +90,10 @@
                     spacePressed=true;
 
                 }
+            if(code==KeyEvent.VK_SHIFT){
+                    shiftPressed=true;
+
+                }
             if(code == KeyEvent.VK_ESCAPE){
                 if(gp.gameState == gp.playState){
                     gp.gameState = gp.pauseState;
@@ -155,6 +159,10 @@
             }
             if(code == KeyEvent.VK_SPACE){
             spacePressed = false;
+            }
+            if(code == KeyEvent.VK_SHIFT){
+            shiftPressed = false;
+            gp.player.speed = gp.player.defaultSpeed;
             }
         }
 

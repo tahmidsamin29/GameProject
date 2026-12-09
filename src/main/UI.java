@@ -9,6 +9,7 @@ import java.text.DecimalFormat;
 
 import entity.Entity;
 import object.OBJ_Heart;
+import object.OBJ_Key;
 
 
 public class UI {
@@ -21,24 +22,27 @@ public class UI {
     int messageCounter = 0;
     public boolean gameFinished = false;
     BufferedImage heart_full, heart_half, heart_blank;
+    BufferedImage keyImage;
     public String currentDialogue = "";
 
     double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 public int commandNum=0;
 public int titleScreenState=0;//0 is 1st ,1 is 2nd
+
     public UI(GamePanel gp) {
         this.gp = gp;
 
         arial_40 = new Font("Cambria", Font.PLAIN, 40);
         arial_80B = new Font("Arial", Font.BOLD, 80);
-        // OBJ_Key key = new OBJ_Key(gp);
-        // keyImage = key.image;
+        OBJ_Key key = new OBJ_Key(gp);
+        keyImage = key.image;
 
         Entity heart = new OBJ_Heart(gp);
         heart_full = heart.image;
         heart_half = heart.image2;
         heart_blank = heart.image3;
+
     }
 
     public void showMessage(String text) {
@@ -60,6 +64,7 @@ public int titleScreenState=0;//0 is 1st ,1 is 2nd
         
         if(gp.gameState == gp.playState){
             drawPlayerLife();
+            drawPlayerKeys();
         }
 
         if(gp.gameState == gp.gameFinishedState){
@@ -110,6 +115,20 @@ if(commandNum==1){
 
         
 
+    }
+
+    public void drawPlayerKeys() {
+        int x = gp.screenWidth - gp.tileSize*3;
+        int y = gp.tileSize/2;
+        g2.drawImage(keyImage, x, y, null);
+
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD,40F));
+        String text="x " + gp.player.hasKey;
+        x += gp.tileSize + 5;
+        y += gp.tileSize - 10;
+
+        g2.setColor(Color.white);
+        g2.drawString(text,x,y);
     }
 
     public void drawPlayerLife() {

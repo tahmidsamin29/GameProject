@@ -24,7 +24,7 @@ public class Entity {
     public BufferedImage attackUp1,attackUp2,attackDown1,attackDown2,attackLeft1,attackLeft2,attackRight1,attackRight2,guardUp,guardDown,guardLeft,guardRight;
 
     public String direction="down";
-public boolean guarding=false;
+    public boolean guarding=false;
     public int spriteCounter = 0;
     public int spriteNum = 1;
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
@@ -36,13 +36,14 @@ public boolean guarding=false;
     public int maxLife;
     public int life;
     public boolean invincible = false;
-    protected boolean attacking=false;
+    public boolean attacking=false;
     public int attack;
     public int motion1_duration;
     public int motion2_duration;
     public int invincibleCounter = 0;
     public int dyingCounter = 0;
     int hpBarCounter = 0;
+    public int kills;
 
     public int type;
     public int type_monster = 2;
@@ -380,6 +381,7 @@ public boolean guarding=false;
             changeAlpha(g2, 0.4f);
         }
         if(dying == true) {
+
             dyingAnimation(g2);
         }
 
@@ -420,6 +422,8 @@ public boolean guarding=false;
         }
         if(dyingCounter > i*8) {
             alive = false;
+            // gp.player.kills++;
+            // System.out.println("Kills: "+kills);
         }
     }
 

@@ -60,9 +60,9 @@ public class NPC_OldMan extends Entity {
 
     public void setDialogue() {
 
-        dialogues[0] = "Hello Lad";
-        dialogues[1] = "How are you? Hope your\ndoing good.";
-        dialogues[2] = "What a lovely day!!!";
+        dialogues[0] = "So your looking for the treasure?";
+        dialogues[1] = "Get keys by killing monsters. Follow the\npath on the left.";
+        dialogues[2] = "Remember you can heal up by drinking\nthe water in the pool to the north.";
     }
 
     public void speak() {

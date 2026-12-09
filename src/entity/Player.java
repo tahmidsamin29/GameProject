@@ -16,7 +16,8 @@ public class Player extends Entity{
 
     public final int screenX;
     public final int screenY;
-    // public int hasKey = 0;
+    public int hasKey = 0;
+    public boolean stage1 = false;
 
     public Player(GamePanel gp, KeyHandler keyH){
 
@@ -43,9 +44,10 @@ public class Player extends Entity{
     public void setDefaultValues (){
         worldX = gp.tileSize * 23;
         worldY = gp.tileSize * 21;
-        speed = 4;
+        defaultSpeed = 4;
+        speed = defaultSpeed;
         direction = "down";
-
+        kills = 0;
         maxLife = 2;
         life = maxLife;
     }
@@ -80,8 +82,13 @@ public void getPlayerAttackImage(){
         if(attacking==true){
             attacking();
         }
-       else if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true||keyH.enterPressed==true){
-            if(keyH.upPressed == true){
+
+       else if(keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true || keyH.rightPressed == true||keyH.enterPressed==true || keyH.shiftPressed == true){
+        if(keyH.shiftPressed == true && gp.player.speed == gp.player.defaultSpeed) {
+        gp.player.speed += 2;
+        }
+        
+        if(keyH.upPressed == true){
             direction = "up";
             
         }
@@ -102,33 +109,27 @@ public void getPlayerAttackImage(){
         gp.cChecker.checkTile(this);
 
         int objIndex = gp.cChecker.checkObject(this, true);
-        pickUpObject(objIndex);
+        interactObject(objIndex);
 
         int npcIndex = gp.cChecker.checkEntity(this, gp.npc);
         interactNPC(npcIndex);
         // System.out.println("x=" + worldX + " y=" + worldY + " dir=" + direction + " state=" + gp.gameState);
         gp.eHandler.checkEvent();
 
+        gp.keyH.enterPressed = false;
+
         int monsterIndex = gp.cChecker.checkEntity(this, gp.monster);
         contactMonster(monsterIndex);
 
-        if(collisionOn == false&keyH.enterPressed==false) {
-            switch(direction) {
-                case "up":
-                    worldY = worldY - speed;
-                    break;
-                case "down":
-                    worldY = worldY + speed;
-                    break;
-                case "left":
-                    worldX = worldX - speed;
-                    break;
-                case "right":
-                    worldX = worldX + speed;
-                    break;
-            }
+        if(collisionOn == false && keyH.enterPressed==false) {
+            if( direction=="up" && keyH.upPressed == true) worldY = worldY - speed;
+                if( direction=="down" && keyH.downPressed == true) worldY = worldY + speed;
+                if( direction=="left" && keyH.leftPressed == true) worldX = worldX - speed;
+                if( direction=="right" && keyH.rightPressed == true) worldX = worldX + speed;
+
         }
-gp.keyH.enterPressed=false;
+keyH.enterPressed=false;
+        if(!(keyH.shiftPressed == true && keyH.upPressed == false && keyH.downPressed == false && keyH.leftPressed == false && keyH.rightPressed==false)){
         spriteCounter++;
         if(spriteCounter > 10){
             if(spriteNum == 1){
@@ -138,8 +139,9 @@ gp.keyH.enterPressed=false;
                 spriteNum = 1;
             }
             spriteCounter = 0;
+        }}
         }
-        }
+
 
         if(invincible == true) {
             invincibleCounter++;
@@ -189,14 +191,25 @@ public void attacking(){
         attacking=false;
     }
 }
-    public void pickUpObject(int i) {
+
+
+    public void interactObject(int i) {
         if(i != 999) {
-            if(gp.obj[i].name == "Chest")
-            gp.gameState = gp.gameFinishedState;
-            if(gp.obj[i].name == "Heart")
+            if(gp.obj[i].name == "Chest"){
+            gp.playSE(4);
+            gp.gameState = gp.gameFinishedState;}
+            else if(gp.obj[i].name == "Heart"){
+            gp.obj[i] = null;
             maxLife = 10;
             life = maxLife;
-            gp.obj[i] = null;
+            gp.playSE(2);}
+            else if(gp.obj[i].name == "Door"){
+                if(hasKey>0){
+                    gp.obj[i] = null;
+                    gp.playSE(3);
+                    hasKey--;
+                }
+            }
             
 
     }}
@@ -210,18 +223,16 @@ public void attacking(){
     }
     else{
 
-        if(gp.keyH.enterPressed==true){
+        if(gp.keyH.enterPressed==true && gp.eHandler.hit(23, 12, "up") == false){
             gp.playSE(5);
             attacking=true;
         }
     }
-    gp.keyH.enterPressed = false;
     }
 
     public void contactMonster(int i) {
         if(i != 999) {
-
-            if(invincible == false && gp.monster[i].dying == false){
+            if(invincible == false && gp.monster[i].dying == false && gp.monster[i].name!="Orc"){
             gp.playSE(7);
             life -= 1;
             invincible = true;
@@ -237,6 +248,20 @@ public void damageMonster(int i){
         gp.monster[i].damageReaction();
         if(gp.monster[i].life<=0){
             gp.monster[i].dying = true;
+            gp.player.kills++;
+            // System.out.println("Kills: "+gp.player.kills);
+            int keyKills;
+            if(stage1 == false){
+                keyKills = 6;
+            }
+            else{
+                keyKills = 1;
+            }
+            if(kills == keyKills){
+            gp.player.hasKey++;
+            kills = 0;
+            stage1 = true;
+        }
         }
        }
        

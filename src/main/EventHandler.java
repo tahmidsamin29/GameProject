@@ -1,7 +1,5 @@
 package main;
 
-import java.awt.Color;
-import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
 public class EventHandler {
@@ -27,23 +25,24 @@ public class EventHandler {
         if(hit(27, 16, "right") == true){
             damagePit(gp.dialogueState);
         }
-    }
+        if(hit(23, 12, "up")){
+                healPool(gp.dialogueState);    
+        
+    }}
 
-    public void drawEventBox(Graphics2D g2) {
-        int worldX = 27*gp.tileSize + eventRectDefaultX;
-        int worldY = 16*gp.tileSize + eventRectDefaultY;
+    // public void drawEventBox(Graphics2D g2) {
+    //     int worldX = 27*gp.tileSize + eventRectDefaultX;
+    //     int worldY = 16*gp.tileSize + eventRectDefaultY;
 
-        int screenX = worldX - gp.player.worldX + gp.player.screenX;
-        int screenY = worldY - gp.player.worldY + gp.player.screenY;
+    //     int screenX = worldX - gp.player.worldX + gp.player.screenX;
+    //     int screenY = worldY - gp.player.worldY + gp.player.screenY;
 
-        g2.setColor(Color.RED);
-        g2.drawRect(screenX, screenY, 20, 20);
-    }
+    //     g2.setColor(Color.RED);
+    //     g2.drawRect(screenX, screenY, 20, 20);
+    // }
 
     public boolean hit(int eventCol, int eventRow, String reqDirection) {
-
         boolean hit = false;
-        
         gp.player.solidArea.x = gp.player.worldX + gp.player.solidArea.x;
         gp.player.solidArea.y = gp.player.worldY + gp.player.solidArea.y;
         eventRect.x = eventCol*gp.tileSize + eventRect.x;
@@ -67,5 +66,12 @@ public class EventHandler {
         gp.gameState = gameState;
         gp.ui.currentDialogue = "You fell in a pit!";
         gp.player.life -= 1;
+    }
+
+    public void healPool(int gameState) {
+        if(gp.keyH.enterPressed){
+        gp.gameState = gameState;
+        gp.ui.currentDialogue = "You drank the water!";
+        gp.player.life = gp.player.maxLife;}
     }
 }

@@ -1,6 +1,5 @@
 package monster;
 
-import java.util.Random;
 
 import entity.Entity;
 import main.GamePanel;
@@ -18,8 +17,8 @@ public class MON_Orc extends Entity {
         defaultSpeed = 1;
         speed = 1;
         attack = 8;
-        motion1_duration = 40;
-        motion2_duration =85;
+        motion1_duration = 35;
+        motion2_duration =60;
 
         solidArea.x = 4;
         solidArea.y = 4;
@@ -61,7 +60,7 @@ public class MON_Orc extends Entity {
 
     public void setAction() {
 
-        if(getXDistance(gp.player) < 7*gp.tileSize){
+        if(getXDistance(gp.player) < 2*gp.tileSize || getYDistance(gp.player) < 2*gp.tileSize){
             moveTowardsPlayer(60);
         }
 
